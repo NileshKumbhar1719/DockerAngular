@@ -1,0 +1,63 @@
+/* Orders page styles and pagination */
+.orders-header{
+	display:flex;
+	justify-content:space-between;
+	align-items:center;
+	margin-bottom:8px;
+}
+.page-info{
+	color:#555;
+	font-size:14px;
+}
+.orders-table{
+	border-collapse:collapse;
+	width:100%;
+	margin-bottom:12px;
+}
+.orders-table th, .orders-table td{
+	border:1px solid #ddd;
+	padding:8px 10px;
+	text-align:left;
+}
+.orders-table thead th{
+	background:#f4f4f4;
+}
+.no-data{
+	text-align:center;
+	color:#777;
+	padding:14px 0;
+}
+.pagination{
+	display:flex;
+	align-items:center;
+	gap:8px;
+	flex-wrap:wrap;
+}
+.btn{
+	background:#fff;
+	border:1px solid #ccc;
+	padding:6px 10px;
+	cursor:pointer;
+	border-radius:4px;
+}
+.btn[disabled]{
+	opacity:0.5;
+	cursor:not-allowed;
+}
+.page-btn.active{
+	background:#007bff;
+	color:#fff;
+	border-color:#007bff;
+}
+.jump{
+	display:flex;
+	align-items:center;
+	gap:6px;
+	margin-left:12px;
+}
+.jump input{
+	width:70px;
+	padding:6px 8px;
+	border:1px solid #ccc;
+	border-radius:4px;
+}

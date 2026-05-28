@@ -1,0 +1,49 @@
+<h2>Orders List</h2>
+
+<div class="orders-header">
+  <h2>Orders List</h2>
+  <div class="page-info">Page {{ pageNumber }} of {{ totalPages }} — {{ totalOrders }} orders</div>
+</div>
+
+<table class="orders-table" width="100%">
+  <thead>
+    <tr>
+      <th>Id</th>
+      <th>Status</th>
+      <th>Total Amount</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let order of orders">
+      <td>{{ order.id }}</td>
+      <td>{{ order.status }}</td>
+      <td>{{ order.totalAmount }}</td>
+    </tr>
+    <tr *ngIf="orders.length === 0">
+      <td colspan="3" class="no-data">No orders to display</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="pagination">
+  <button class="btn" (click)="goToPage(1)" [disabled]="pageNumber===1">First</button>
+  <button class="btn" (click)="prevPage()" [disabled]="pageNumber===1">Previous</button>
+
+  <ng-container *ngFor="let p of pages">
+    <button
+      class="btn page-btn"
+      [class.active]="p === pageNumber"
+      (click)="goToPage(p)">
+      {{ p }}
+    </button>
+  </ng-container>
+
+  <button class="btn" (click)="nextPage()" [disabled]="pageNumber===totalPages">Next</button>
+  <button class="btn" (click)="goToPage(totalPages)" [disabled]="pageNumber===totalPages">Last</button>
+
+  <div class="jump">
+    <label>Jump to:</label>
+    <input type="number" min="1" [max]="totalPages" [(ngModel)]="pageNumberInput" />
+    <button class="btn" (click)="goToPage(pageNumberInput || 1)">Go</button>
+  </div>
+</div>
